@@ -1,0 +1,18 @@
+[project]
+name = "orderflow"
+version = "0.1.0"
+description = "OrderFlow (BC-AINE-016) single-process order fulfillment scaffold"
+requires-python = ">=3.11"
+license = { text = "UNLICENSED" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

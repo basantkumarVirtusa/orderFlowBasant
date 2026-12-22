@@ -1,0 +1,28 @@
+{
+  "name": "orderflow-substrate",
+  "version": "1.0.0",
+  "description": "OrderFlow (BC-AINE-016) e-commerce order fulfillment AI-native engineering substrate, extending Claude Harness Engine with domain agents, skills, commands, hooks, and specs.",
+  "author": {
+    "name": "Your Full Name",
+    "email": "your.email@virtusa.com"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "orderflow",
+    "bc-aine-016",
+    "e-commerce",
+    "fulfillment",
+    "claude-harness"
+  ],
+  "components": {
+    "agents": ".claude/agents",
+    "skills": ".claude/skills",
+    "commands": ".claude/commands",
+    "hooks": ".claude/hooks"
+  },
+  "specs": {
+    "root": "specs/app_spec.md",
+    "directory": "specs"
+  },
+  "mcp": ".mcp.json"
+}
