@@ -2,6 +2,7 @@
 import threading
 from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal
 from typing import Generic, TypeVar
 
 from domain.models import OrderState
@@ -39,6 +40,16 @@ class InventoryEntry:
     sku: str
     delta: int
     reason_code: str
+
+
+@dataclass(frozen=True)
+class ShippingLabelEntry:
+    order_id: str
+    tracking_id: str
+    zone: str
+    weight_grams: int
+    shipping_cost: Decimal
+    correlation_id: str
 
 
 @dataclass(frozen=True)

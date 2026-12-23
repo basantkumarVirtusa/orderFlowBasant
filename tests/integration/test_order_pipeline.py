@@ -9,10 +9,9 @@ def test_ac01_ac02_ac03_end_to_end_intake_gate_routing(container, ship_to_east):
     )
 
     gate_result = container.gate.validate(order.order_id)
-    decision = container.router.route(order.order_id)
 
     assert gate_result.state is OrderState.CONFIRMED
-    assert decision.warehouse_id == "WH-EAST"
+    assert gate_result.warehouse_id == "WH-EAST"
     assert container.routing_log.entries()[-1].order_id == order.order_id
     assert all(e.order_id == order.order_id for e in container.history.entries()[-2:])
 
