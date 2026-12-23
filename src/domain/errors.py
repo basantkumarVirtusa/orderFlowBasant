@@ -16,3 +16,11 @@ class InsufficientStockError(DomainError):
 
 class NotFoundError(DomainError):
     """Referenced entity does not exist."""
+
+
+class PartialPickException(DomainError):
+    """Collected items do not cover the order lines; the order remains CONFIRMED (AC-06)."""
+
+
+class PermissionDeniedError(DomainError):
+    """Actor lacks the role or warehouse assignment required for the action (NFR-04)."""

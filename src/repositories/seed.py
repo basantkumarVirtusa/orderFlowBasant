@@ -20,8 +20,9 @@ def build_seed_data() -> SeedData:
             Warehouse("WH-WEST", "West Synthetic DC", "WEST", daily_capacity=50),
         ),
         skus=(
-            Sku("SKU-1001", "Synthetic Widget", Decimal("19.99")),
-            Sku("SKU-2002", "Synthetic Gadget", Decimal("5.00")),
+            # weight_grams is a PLACEHOLDER for local runs and tests (see shipping_policy.py).
+            Sku("SKU-1001", "Synthetic Widget", Decimal("19.99"), weight_grams=800),
+            Sku("SKU-2002", "Synthetic Gadget", Decimal("5.00"), weight_grams=250),
         ),
         inventory=(
             ("WH-EAST", "SKU-1001", 10),

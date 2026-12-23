@@ -7,6 +7,7 @@ from domain.errors import InsufficientStockError
 from repositories.append_only_log import AppendOnlyLog, InventoryEntry
 
 ORDER_RESERVATION = "ORDER_RESERVATION"
+ORDER_RESTORE = "ORDER_RESTORE"
 
 
 class InventoryRepository:
@@ -49,4 +50,20 @@ class InventoryRepository:
                 self._on_hand[(warehouse_id, sku)] -= quantity
                 self._ledger.append(
                     InventoryEntry(order_id, warehouse_id, sku, -quantity, ORDER_RESERVATION)
+                )
+
+    def held_by_order(self, order_id: str) -> dict[tuple[str, str], int]:
+        """Units still reserved for an order, per (warehouse_id, sku), derived from the ledger."""
+        net: dict[tuple[str, str], int] = defaultdict(int)
+        for entry in self._ledger.entries():
+            if entry.order_id == order_id:
+                net[(entry.warehouse_id, entry.sku)] += entry.delta
+        return {key: -delta for key, delta in net.items() if delta < 0}
+
+    def release(self, order_id: str) -> None:
+        with self._lock:
+            for (warehouse_id, sku), units in self.held_by_order(order_id).items():
+                self._on_hand[(warehouse_id, sku)] += units
+                self._ledger.append(
+                    InventoryEntry(order_id, warehouse_id, sku, units, ORDER_RESTORE)
                 )

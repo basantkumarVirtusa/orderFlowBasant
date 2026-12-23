@@ -7,6 +7,7 @@ from domain.models import Order
 class OrderRepository:
     def __init__(self) -> None:
         self._orders: dict[str, Order] = {}
+        self._order_locks: dict[str, threading.RLock] = {}
         self._lock = threading.Lock()
 
     def add(self, order: Order) -> None:
@@ -20,3 +21,9 @@ class OrderRepository:
             return self._orders[order_id]
         except KeyError as exc:
             raise NotFoundError(f"unknown order: {order_id}") from exc
+
+    def lock_for(self, order_id: str) -> threading.RLock:
+        """Per-order lock. Services hold it across read-check-transition-write (AC-05)."""
+        self.get(order_id)
+        with self._lock:
+            return self._order_locks.setdefault(order_id, threading.RLock())

@@ -62,6 +62,7 @@ class Sku:
     sku: str
     name: str
     reference_price: Decimal
+    weight_grams: int
 
 
 @dataclass(frozen=True)

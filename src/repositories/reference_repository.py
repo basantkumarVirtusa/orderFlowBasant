@@ -18,6 +18,12 @@ class CatalogRepository:
     def exists(self, sku: str) -> bool:
         return sku in self._skus
 
+    def get(self, sku: str) -> Sku:
+        try:
+            return self._skus[sku]
+        except KeyError as exc:
+            raise NotFoundError(f"unknown sku: {sku}") from exc
+
 
 class UserRepository:
     def __init__(self, users: tuple[User, ...]) -> None:
