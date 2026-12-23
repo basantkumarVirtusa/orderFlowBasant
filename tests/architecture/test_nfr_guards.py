@@ -140,3 +140,59 @@ def test_nfr04_ac06_warehouse_actions_call_the_boundary_check():
                     if isinstance(c, ast.Call)
                 }
                 assert "authorize_warehouse_action" in calls, f"{relative}:{node.name}"
+
+
+SPRINT3_MONEY_FILES = [
+    SRC / "domain" / "refund_policy.py",
+    SRC / "services" / "cancellation.py",
+    SRC / "services" / "admin_metrics.py",
+]
+
+
+def _calls_in_function(path: Path, function_name: str, class_name: str | None = None) -> set[str]:
+    for node in ast.walk(_tree(path)):
+        if isinstance(node, ast.FunctionDef) and node.name == function_name:
+            return {
+                getattr(c.func, "id", None) or getattr(c.func, "attr", None)
+                for c in ast.walk(node)
+                if isinstance(c, ast.Call)
+            }
+    raise AssertionError(f"{path.name} has no function {function_name}")
+
+
+def test_nfr01_ac08_ac10_refund_and_metrics_code_has_no_float():
+    violations = []
+    for path in SPRINT3_MONEY_FILES:
+        tree = _tree(path)
+        guarded = _isinstance_guard_names(tree)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Name) and node.id in {"float", "double"}:
+                if id(node) not in guarded:
+                    violations.append(f"{path.name}:{node.lineno} uses {node.id}")
+            if isinstance(node, ast.Constant) and isinstance(node.value, float):
+                violations.append(f"{path.name}:{node.lineno} float literal")
+    assert violations == []
+
+
+def test_nfr04_ac08_cancellation_calls_the_ownership_check():
+    calls = _calls_in_function(SRC / "services" / "cancellation.py", "cancel_as")
+    assert "authorize_cancellation" in calls
+
+
+def test_nfr04_ac09_timeline_calls_the_view_boundary_check():
+    calls = _calls_in_function(SRC / "services" / "timeline.py", "get")
+    assert "authorize_order_view" in calls
+
+
+def test_nfr04_ac10_metrics_calls_the_admin_boundary_check():
+    calls = _calls_in_function(SRC / "services" / "admin_metrics.py", "snapshot")
+    assert "authorize_admin" in calls
+
+
+def test_nfr08_ac08_cancellable_states_stop_before_packed():
+    from domain.state_machine import CANCELLABLE_STATES
+
+    assert CANCELLABLE_STATES == frozenset(
+        {OrderState.CREATED, OrderState.ON_HOLD, OrderState.CONFIRMED, OrderState.PICKED}
+    )
+    assert CANCELLABLE_STATES.isdisjoint({OrderState.PACKED} | set(SHIPPED_OR_LATER))

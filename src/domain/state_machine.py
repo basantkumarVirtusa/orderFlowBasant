@@ -10,6 +10,9 @@ S = OrderState
 
 SHIPPED_OR_LATER = frozenset({S.SHIPPED, S.OUT_FOR_DELIVERY, S.DELIVERED, S.RETURN_INITIATED})
 
+# AC-08: cancellation is allowed strictly before PACKED.
+CANCELLABLE_STATES = frozenset({S.CREATED, S.ON_HOLD, S.CONFIRMED, S.PICKED})
+
 ALLOWED_TRANSITIONS = {
     S.CREATED: frozenset({S.CONFIRMED, S.ON_HOLD, S.CANCELLED}),
     S.ON_HOLD: frozenset({S.CONFIRMED, S.CANCELLED}),
@@ -20,6 +23,11 @@ ALLOWED_TRANSITIONS = {
     S.OUT_FOR_DELIVERY: frozenset({S.DELIVERED}),
     S.DELIVERED: frozenset({S.RETURN_INITIATED}),
 }
+
+
+def can_transition(current: OrderState, to_state: OrderState) -> bool:
+    """Pure check with no mutation, so a service can validate before doing side effects."""
+    return to_state in ALLOWED_TRANSITIONS.get(current, frozenset())
 
 
 def transition(order: Order, to_state: OrderState) -> tuple[OrderState, OrderState]:

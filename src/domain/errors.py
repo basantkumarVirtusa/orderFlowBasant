@@ -24,3 +24,7 @@ class PartialPickException(DomainError):
 
 class PermissionDeniedError(DomainError):
     """Actor lacks the role or warehouse assignment required for the action (NFR-04)."""
+
+
+class UnauthenticatedError(DomainError):
+    """Request has no identity, or the identity is unknown (HTTP 401)."""

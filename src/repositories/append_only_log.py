@@ -1,13 +1,18 @@
 """Append-only log (NFR-02). Exposes no update or delete operation."""
 import threading
-from dataclasses import dataclass
-from datetime import date
+from dataclasses import dataclass, field
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from typing import Generic, TypeVar
 
 from domain.models import OrderState
 
 T = TypeVar("T")
+
+
+def utc_now() -> datetime:
+    """Timezone-aware UTC timestamp for append-only records (AC-09.1)."""
+    return datetime.now(timezone.utc)
 
 
 class AppendOnlyLog(Generic[T]):
@@ -31,6 +36,19 @@ class HistoryEntry:
     to_state: OrderState
     reason_code: str
     correlation_id: str
+    occurred_at: datetime = field(default_factory=utc_now)
+
+
+@dataclass(frozen=True)
+class RefundEntry:
+    """AC-08.4/AC-08.5: immutable stubbed refund record (NFR-01 Decimal, NFR-02 append-only)."""
+
+    order_id: str
+    amount: Decimal
+    currency: str
+    reason_code: str
+    correlation_id: str
+    occurred_at: datetime = field(default_factory=utc_now)
 
 
 @dataclass(frozen=True)

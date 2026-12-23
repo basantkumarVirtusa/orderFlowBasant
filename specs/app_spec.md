@@ -8,9 +8,9 @@
 - `specs/routing_spec.md` — `AC-03`
 - `specs/inventory_spec.md` — `AC-05`
 - `specs/pick-pack-ship_spec.md` — `AC-04`, `AC-06`, `AC-07`
-- `specs/cancellation_spec.md` — `AC-08`
-- `specs/tracking_spec.md` — `AC-09`
-- `specs/admin-console_spec.md` — `AC-10`
+- `specs/cancellation-refund_spec.md` — `AC-08`
+- `specs/timeline_spec.md` — `AC-09`
+- `specs/admin-metrics_spec.md` — `AC-10`
 
 ## 3. Cross-Cutting Non-Functional Requirements
 - **NFR-01:** Fixed-point arithmetic (`BigDecimal` / `Decimal`) for all monetary values (never `float`/`double`).
