@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrderFlow Console</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="viz-root">
+    <header class="topbar">
+      <h1>OrderFlow</h1>
+      <div class="controls">
+        <label>Acting as
+          <select id="actor">
+            <option value="cust-001">Customer cust-001</option>
+            <option value="cust-002">Customer cust-002</option>
+            <option value="wh-worker-east-01">Worker wh-worker-east-01 (WH-EAST)</option>
+            <option value="admin-001">Admin admin-001</option>
+          </select>
+        </label>
+        <button id="theme" type="button" class="ghost">Toggle theme</button>
+      </div>
+    </header>
+
+    <main>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <section class="card" id="customer-panel">
+        <h2>Place an order</h2>
+        <form id="order-form" class="row">
+          <label>SKU
+            <select id="sku">
+              <option value="SKU-1001">SKU-1001 Synthetic Widget</option>
+              <option value="SKU-2002">SKU-2002 Synthetic Gadget</option>
+            </select>
+          </label>
+          <label>Quantity <input id="qty" type="number" min="1" value="1"></label>
+          <label>Region
+            <select id="region">
+              <option value="EAST">EAST</option>
+              <option value="WEST">WEST</option>
+            </select>
+          </label>
+          <button type="submit">Submit order</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Order status timeline</h2>
+        <form id="lookup-form" class="row">
+          <label>Order ID <input id="order-id" placeholder="ORD-..." required></label>
+          <button type="submit">Load timeline</button>
+          <button type="button" id="cancel" class="danger">Cancel order</button>
+        </form>
+        <div id="worker-actions" class="row hidden">
+          <button type="button" id="pick">Pick all lines</button>
+          <button type="button" id="pack">Pack order</button>
+        </div>
+        <div id="timeline-meta" class="meta"></div>
+        <ol id="timeline" class="timeline"></ol>
+      </section>
+
+      <section class="card hidden" id="admin-panel">
+        <h2>Admin metrics</h2>
+        <div class="meta" id="as-of"></div>
+        <div class="tiles">
+          <div class="tile">
+            <span class="tile-label">SLA breaches</span>
+            <span class="tile-value" id="sla-value">-</span>
+            <span class="tile-note" id="sla-note"></span>
+          </div>
+          <div class="tile" id="throughput-tiles"></div>
+        </div>
+
+        <h3>Warehouse capacity utilisation</h3>
+        <div id="capacity"></div>
+
+        <h3>Daily order volume by status</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Status</th><th scope="col" class="num">Orders</th></tr></thead>
+            <tbody id="volume"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -22,6 +22,10 @@ class OrderRepository:
         except KeyError as exc:
             raise NotFoundError(f"unknown order: {order_id}") from exc
 
+    def all(self) -> tuple[Order, ...]:
+        with self._lock:
+            return tuple(self._orders.values())
+
     def lock_for(self, order_id: str) -> threading.RLock:
         """Per-order lock. Services hold it across read-check-transition-write (AC-05)."""
         self.get(order_id)

@@ -32,6 +32,7 @@ def build_seed_data() -> SeedData:
         ),
         users=(
             User("cust-001", Role.CUSTOMER, warehouse_id=None),
+            User("cust-002", Role.CUSTOMER, warehouse_id=None),
             User("wh-worker-east-01", Role.WAREHOUSE_WORKER, warehouse_id="WH-EAST"),
             User("admin-001", Role.ADMIN, warehouse_id=None),
         ),

@@ -10,6 +10,12 @@ class WarehouseRepository:
     def all(self) -> tuple[Warehouse, ...]:
         return self._warehouses
 
+    def get(self, warehouse_id: str) -> Warehouse:
+        for warehouse in self._warehouses:
+            if warehouse.warehouse_id == warehouse_id:
+                return warehouse
+        raise NotFoundError(f"unknown warehouse: {warehouse_id}")
+
 
 class CatalogRepository:
     def __init__(self, skus: tuple[Sku, ...]) -> None:
